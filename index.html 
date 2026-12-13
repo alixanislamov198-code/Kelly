@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1c">
+<title>Kelly AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d1c;color:white;
+ font-family:Arial,sans-serif;min-height:100vh;
+ display:flex;justify-content:center;
+}
+.app{width:100%;max-width:480px;padding:28px 22px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:800;letter-spacing:2px}
+.status{color:#56e6c1;font-size:12px}
+h1{font-size:30px;margin-top:65px}
+.sub{color:#929db5}
+.orb{
+ width:190px;height:190px;border-radius:50%;
+ margin:55px auto 35px;
+ background:radial-gradient(circle,#73e8ff,#2864cf 48%,#111b48 72%);
+ box-shadow:0 0 65px #2479ff77;
+ display:flex;align-items:center;justify-content:center;
+ font-size:55px;animation:pulse 3s infinite;
+}
+@keyframes pulse{
+ 50%{transform:scale(1.06);box-shadow:0 0 90px #2479ff99}
+}
+.message{
+ background:#151e32;border-radius:18px;
+ padding:18px;line-height:1.6;color:#dce7ff;
+ min-height:85px;
+}
+.input{
+ display:flex;gap:8px;margin-top:22px
+}
+input{
+ min-width:0;flex:1;background:#151e32;
+ border:1px solid #34415d;border-radius:14px;
+ padding:15px;color:white;font-size:15px;
+}
+button{
+ border:0;border-radius:14px;padding:14px;
+ background:#4d8cff;color:white;font-weight:bold;
+}
+.features{
+ display:flex;gap:10px;margin-top:25px;
+}
+.feature{
+ flex:1;background:#151e32;border-radius:14px;
+ padding:15px 5px;text-align:center;
+ color:#b8c8e7;font-size:12px;
+}
+footer{text-align:center;color:#64718c;font-size:11px;margin-top:50px}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="top">
+  <div class="logo">KELLY AI</div>
+  <div class="status">● ONLINE</div>
+ </div>
+
+ <h1>Сәлем, Alihan.</h1>
+ <div class="sub">Мен Kelly. Сенің жеке AI көмекшіңмін.</div>
+
+ <div class="orb">✦</div>
+
+ <div class="message" id="answer">
+  Мен дайынмын. Маған сұрақ қой!
+ </div>
+
+ <div class="input">
+  <input id="question" placeholder="Сұрағыңды жаз...">
+  <button onclick="send()">➤</button>
+ </div>
+
+ <div class="features">
+  <div class="feature">✦<br>AI Chat</div>
+  <div class="feature">◉<br>Voice</div>
+  <div class="feature">⌂<br>Memory</div>
+ </div>
+
+ <footer> KELLY AI · YOUR PERSONAL ASSISTANT </footer>
+</div>
+
+<script>
+function send(){
+ const input=document.getElementById('question');
+ const answer=document.getElementById('answer');
+ const q=input.value.trim();
+ if(!q)return;
+ answer.textContent='Сенің сұрағың: '+q+
+ ' | Менің AI жүйем әлі қосылған жоқ. Келесі кезеңде қосамыз!';
+ input.value='';
+}
+document.getElementById('question')
+.addEventListener('keydown',e=>{
+ if(e.key==='Enter')send();
+});
+</script>
+</body>
+</html>
