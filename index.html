@@ -33,11 +33,9 @@ h1{font-size:30px;margin-top:65px}
 .message{
  background:#151e32;border-radius:18px;
  padding:18px;line-height:1.6;color:#dce7ff;
- min-height:85px;
+ min-height:85px;white-space:pre-wrap;
 }
-.input{
- display:flex;gap:8px;margin-top:22px
-}
+.input{display:flex;gap:8px;margin-top:22px}
 input{
  min-width:0;flex:1;background:#151e32;
  border:1px solid #34415d;border-radius:14px;
@@ -47,9 +45,8 @@ button{
  border:0;border-radius:14px;padding:14px;
  background:#4d8cff;color:white;font-weight:bold;
 }
-.features{
- display:flex;gap:10px;margin-top:25px;
-}
+button:disabled{opacity:.5}
+.features{display:flex;gap:10px;margin-top:25px}
 .feature{
  flex:1;background:#151e32;border-radius:14px;
  padding:15px 5px;text-align:center;
@@ -75,8 +72,8 @@ footer{text-align:center;color:#64718c;font-size:11px;margin-top:50px}
  </div>
 
  <div class="input">
-  <input id="question" placeholder="Сұрағыңды жаз...">
-  <button onclick="send()">➤</button>
+  <input id="question" placeholder="Сұрағыңды жаз..." autocomplete="off">
+  <button id="sendButton" onclick="send()">➤</button>
  </div>
 
  <div class="features">
@@ -85,19 +82,47 @@ footer{text-align:center;color:#64718c;font-size:11px;margin-top:50px}
   <div class="feature">⌂<br>Memory</div>
  </div>
 
- <footer> KELLY AI · YOUR PERSONAL ASSISTANT </footer>
+ <footer>KELLY AI · YOUR PERSONAL ASSISTANT</footer>
 </div>
 
 <script>
-function send(){
+const KELLY_API =
+ "https://kelly-brain.alixanislamov198.workers.dev";
+
+async function send(){
  const input=document.getElementById('question');
  const answer=document.getElementById('answer');
+ const button=document.getElementById('sendButton');
  const q=input.value.trim();
+
  if(!q)return;
- answer.textContent='Сенің сұрағың: '+q+
- ' | Менің AI жүйем әлі қосылған жоқ. Келесі кезеңде қосамыз!';
- input.value='';
+
+ button.disabled=true;
+ answer.textContent='Kelly ойланып жатыр...';
+
+ try{
+  const response=await fetch(KELLY_API,{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({question:q})
+  });
+
+  const data=await response.json();
+
+  if(!response.ok){
+   throw new Error(data.error || 'Сервер қатесі');
+  }
+
+  answer.textContent=data.reply || 'Жауап алынбады.';
+  input.value='';
+
+ }catch(error){
+  answer.textContent='Қате: '+error.message;
+ }finally{
+  button.disabled=false;
+ }
 }
+
 document.getElementById('question')
 .addEventListener('keydown',e=>{
  if(e.key==='Enter')send();
