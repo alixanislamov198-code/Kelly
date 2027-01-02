@@ -6,64 +6,151 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d1c">
 <title>Kelly AI</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#080d1c;color:white;
- font-family:Arial,sans-serif;min-height:100vh;
- display:flex;justify-content:center;
+ margin:0;
+ background:#080d1c;
+ color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
 }
-.app{width:100%;max-width:480px;padding:28px 22px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:800;letter-spacing:2px}
-.status{color:#56e6c1;font-size:12px}
-h1{font-size:30px;margin-top:65px}
+
+.app{
+ width:100%;
+ max-width:480px;
+ padding:28px 22px;
+}
+
+.top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.logo{
+ font-size:25px;
+ font-weight:800;
+ letter-spacing:2px;
+}
+
+.status{
+ color:#56e6c1;
+ font-size:12px;
+}
+
+h1{
+ font-size:30px;
+ margin-top:65px;
+}
+
 .sub{color:#929db5}
+
 .orb{
- width:190px;height:190px;border-radius:50%;
+ width:190px;
+ height:190px;
+ border-radius:50%;
  margin:55px auto 35px;
- background:radial-gradient(circle,#73e8ff,#2864cf 48%,#111b48 72%);
+ background:radial-gradient(
+  circle,#73e8ff,#2864cf 48%,#111b48 72%
+ );
  box-shadow:0 0 65px #2479ff77;
- display:flex;align-items:center;justify-content:center;
- font-size:55px;animation:pulse 3s infinite;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:55px;
+ animation:pulse 3s infinite;
 }
+
 @keyframes pulse{
- 50%{transform:scale(1.06);box-shadow:0 0 90px #2479ff99}
+ 50%{
+  transform:scale(1.06);
+  box-shadow:0 0 90px #2479ff99;
+ }
 }
+
 .message{
- background:#151e32;border-radius:18px;
- padding:18px;line-height:1.6;color:#dce7ff;
- min-height:85px;white-space:pre-wrap;
+ background:#151e32;
+ border-radius:18px;
+ padding:18px;
+ line-height:1.6;
+ color:#dce7ff;
+ min-height:85px;
+ white-space:pre-wrap;
 }
-.input{display:flex;gap:8px;margin-top:22px}
+
+.input{
+ display:flex;
+ gap:8px;
+ margin-top:22px;
+}
+
 input{
- min-width:0;flex:1;background:#151e32;
- border:1px solid #34415d;border-radius:14px;
- padding:15px;color:white;font-size:15px;
+ min-width:0;
+ flex:1;
+ background:#151e32;
+ border:1px solid #34415d;
+ border-radius:14px;
+ padding:15px;
+ color:white;
+ font-size:15px;
 }
+
 button{
- border:0;border-radius:14px;padding:14px;
- background:#4d8cff;color:white;font-weight:bold;
+ border:0;
+ border-radius:14px;
+ padding:14px;
+ background:#4d8cff;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
 }
+
 button:disabled{opacity:.5}
-.features{display:flex;gap:10px;margin-top:25px}
-.feature{
- flex:1;background:#151e32;border-radius:14px;
- padding:15px 5px;text-align:center;
- color:#b8c8e7;font-size:12px;
+
+.features{
+ display:flex;
+ gap:10px;
+ margin-top:25px;
 }
-footer{text-align:center;color:#64718c;font-size:11px;margin-top:50px}
+
+.feature{
+ flex:1;
+ background:#151e32;
+ border-radius:14px;
+ padding:15px 5px;
+ text-align:center;
+ color:#b8c8e7;
+ font-size:12px;
+}
+
+footer{
+ text-align:center;
+ color:#64718c;
+ font-size:11px;
+ margin-top:50px;
+}
 </style>
 </head>
+
 <body>
+
 <div class="app">
+
  <div class="top">
   <div class="logo">KELLY AI</div>
   <div class="status">● ONLINE</div>
  </div>
 
  <h1>Сәлем, Alihan.</h1>
- <div class="sub">Мен Kelly. Сенің жеке AI көмекшіңмін.</div>
+
+ <div class="sub">
+  Мен Kelly. Сенің жеке AI көмекшіңмін.
+ </div>
 
  <div class="orb">✦</div>
 
@@ -72,7 +159,11 @@ footer{text-align:center;color:#64718c;font-size:11px;margin-top:50px}
  </div>
 
  <div class="input">
-  <input id="question" placeholder="Сұрағыңды жаз..." autocomplete="off">
+  <input
+   id="question"
+   placeholder="Сұрағыңды жаз..."
+   autocomplete="off"
+  >
   <button id="sendButton" onclick="send()">➤</button>
  </div>
 
@@ -82,51 +173,180 @@ footer{text-align:center;color:#64718c;font-size:11px;margin-top:50px}
   <div class="feature">⌂<br>Memory</div>
  </div>
 
- <footer>KELLY AI · YOUR PERSONAL ASSISTANT</footer>
+ <footer>
+  KELLY AI · YOUR PERSONAL ASSISTANT
+  <br><br>
+  Created by Исламов Алихан Полатович · 2027
+ </footer>
+
 </div>
 
 <script>
+
 const KELLY_API =
  "https://kelly-brain.alixanislamov198.workers.dev";
 
+// =================================
+// KELLY OFFICIAL CREATOR IDENTITY
+// =================================
+
+const KELLY_CREATOR = {
+ name: "Исламов Алихан Полатович",
+ created: "01.01.2027"
+};
+
+const CREATOR_ANSWER =
+ "Менің атым Kelly AI. Менің жасаушым әрі ием — " +
+ KELLY_CREATOR.name +
+ ". Kelly AI жобасы " +
+ KELLY_CREATOR.created +
+ " жылы жасалған. OpenAI мені жасаған жоқ. " +
+ "OpenAI технологиялары мен қолданатын AI моделін " +
+ "ұсынуы мүмкін, бірақ Kelly AI жобасының авторы — " +
+ KELLY_CREATOR.name + ".";
+
+// Normalize text for matching
+function normalizeText(text){
+ return text
+  .toLowerCase()
+  .replace(/[?!.,:;]/g," ")
+  .replace(/\s+/g," ")
+  .trim();
+}
+
+// Detect creator identity questions
+function isCreatorQuestion(question){
+
+ const q = normalizeText(question);
+
+ const patterns = [
+  /кім жасады/,
+  /кім жасаған/,
+  /кімнің жасаған/,
+  /кім құрды/,
+  /кім құрған/,
+  /жасаушың кім/,
+  /жасаушы кім/,
+  /иесі кім/,
+  /иең кім/,
+  /авторың кім/,
+  /авторы кім/,
+  /кімнің жобасы/,
+  /сені кім/,
+  /кім әзірледі/,
+  /кто тебя создал/,
+  /кто создал/,
+  /кто твой создатель/,
+  /кто твой владелец/,
+  /кто разработал/,
+  /кто твой автор/,
+  /who created you/,
+  /who made you/,
+  /who is your creator/,
+  /who is your owner/,
+  /who developed you/,
+  /who owns you/
+ ];
+
+ return patterns.some(pattern => pattern.test(q));
+}
+
+// =================================
+// SEND MESSAGE
+// =================================
+
 async function send(){
- const input=document.getElementById('question');
- const answer=document.getElementById('answer');
- const button=document.getElementById('sendButton');
- const q=input.value.trim();
+
+ const input =
+  document.getElementById('question');
+
+ const answer =
+  document.getElementById('answer');
+
+ const button =
+  document.getElementById('sendButton');
+
+ const q = input.value.trim();
 
  if(!q)return;
 
  button.disabled=true;
+
  answer.textContent='Kelly ойланып жатыр...';
 
  try{
+
+  // Creator questions get an exact official answer
+  if(isCreatorQuestion(q)){
+
+   answer.textContent=CREATOR_ANSWER;
+
+   input.value='';
+
+   return;
+  }
+
+  // Send other questions to Kelly AI server
   const response=await fetch(KELLY_API,{
+
    method:'POST',
-   headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({question:q})
+
+   headers:{
+    'Content-Type':'application/json'
+   },
+
+   body:JSON.stringify({
+
+    question:q,
+
+    creatorContext:{
+     name:KELLY_CREATOR.name,
+     created:KELLY_CREATOR.created,
+     project:"Kelly AI",
+     role:"Official creator and owner"
+    }
+
+   })
+
   });
 
   const data=await response.json();
 
   if(!response.ok){
-   throw new Error(data.error || 'Сервер қатесі');
+   throw new Error(
+    data.error || 'Сервер қатесі'
+   );
   }
 
-  answer.textContent=data.reply || 'Жауап алынбады.';
+  answer.textContent=
+   data.reply || 'Жауап алынбады.';
+
   input.value='';
 
  }catch(error){
-  answer.textContent='Қате: '+error.message;
+
+  answer.textContent=
+   'Қате: '+error.message;
+
  }finally{
+
   button.disabled=false;
+
  }
+
 }
 
+// Enter key support
 document.getElementById('question')
 .addEventListener('keydown',e=>{
- if(e.key==='Enter')send();
+
+ if(e.key==='Enter'){
+  send();
+ }
+
 });
+
 </script>
+
 </body>
 </html>
